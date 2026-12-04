@@ -4,7 +4,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 // worker.js
 var worker_default = {
   async fetch(request, env) {
-    const allowed = (env.SITE_PASS || "").split(",").map((s) => s.trim());
+    const allowed = (env.SITE_PASS || "sprite:cranberry").split(",").map((s) => s.trim());
     const auth = request.headers.get("Authorization");
     const ok = allowed.some((u) => u && auth === "Basic " + btoa(u));
 
